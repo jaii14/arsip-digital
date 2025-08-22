@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up()
+{
+    Schema::create('surat_masuks', function (Blueprint $table) {
+        $table->id();
+        $table->string('no_arsip');
+        $table->string('no_surat');
+        $table->date('tanggal_surat');
+        $table->string('perihal');
+        $table->string('dari');
+        $table->string('tujuan');
+        $table->string('dokumen');
+        $table->string('klasifikasi');
+        $table->string('pic');
+        $table->timestamps();
+    });
+}
+
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('surat_masuks');
+    }
+};
